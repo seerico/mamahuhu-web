@@ -1,0 +1,18 @@
+// Dibuja un cartel con la marca a partir de los datos de un evento. Lo usan la web y el panel (publicación, historia e imagen para compartir).
+(()=>{const T={concierto:['En concierto','Live music'],monologo:['Monólogo','Stand-up'],vermu:['Vermú en directo','Live vermouth session'],barrio:['Plan de barrio','Neighbourhood'],otro:['En MAMAHUHU','At MAMAHUHU']};
+const D=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CG="'Cormorant Garamond'",GS="'General Sans'";
+async function dibuja(c,ev,W=1080,H=1440,foto){await Promise.all([document.fonts.load('300 90px '+CG),document.fonts.load('italic 300 90px '+CG),document.fonts.load('500 30px '+GS)]).catch(()=>{});
+c.width=W;c.height=H;const x=c.getContext('2d'),hor=W>H,u=Math.min(W,H)/1080,col=/^#[0-9a-f]{6}$/i.test(ev.color||'')?ev.color:'#D4AF5A',claro='#'+[1,3,5].map(i=>Math.round(parseInt(col.slice(i,i+2),16)*.5+(col==='#D4AF5A'?.5*[212,175,90][(i-1)/2]:122)).toString(16).padStart(2,'0')).join(''),m=72*u,hist=H/W>1.6;let y0=hist?H*.1:m;
+x.fillStyle='#0E0D0C';x.fillRect(0,0,W,H);
+if(foto){const r=Math.max(W/foto.width,H/foto.height),w=foto.width*r,h=foto.height*r;x.drawImage(foto,(W-w)/2,(H-h)*.3,w,h);const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0E0D0Cb0');g.addColorStop(.3,'#0E0D0C20');g.addColorStop(.5,'#0E0D0Cd8');g.addColorStop(1,'#0E0D0C');x.fillStyle=g;x.fillRect(0,0,W,H)}
+else{// foco y rótulo del ventanal, al revés, como se ve desde el escenario
+const fx=W*.74,g=x.createRadialGradient(fx,-H*.04,0,fx,-H*.04,H*.98);g.addColorStop(0,'#fff2d8');g.addColorStop(.08,col+'e0');g.addColorStop(.6,col+'50');g.addColorStop(1,col+'00');x.save();x.filter=`blur(${Math.round(26*u)}px)`;x.fillStyle=g;x.beginPath();x.moveTo(fx-30*u,-20);x.lineTo(fx+30*u,-20);x.lineTo(W*.86,H*.98);x.lineTo(-W*.06,H*.98);x.fill();x.restore();
+x.save();x.translate(W,0);x.scale(-1,1);x.globalAlpha=.3;x.fillStyle='#fff6e6';x.textAlign='center';x.font=`300 ${(hor?H*.42:W*.36)}px ${CG}`;const k=hor?H*.36:W*.3;x.fillText('MAMA',W/2,H*(hor?.42:.31));x.fillText('HUHU',W/2,H*(hor?.42:.31)+k);x.restore();const b=x.createLinearGradient(0,H*.4,0,H);b.addColorStop(0,'#0E0D0C00');b.addColorStop(.45,'#0E0D0Cb8');b.addColorStop(1,'#0E0D0C');x.fillStyle=b;x.fillRect(0,0,W,H)}
+x.fillStyle='#F3EBDD';x.textAlign='left';x.textBaseline='alphabetic';x.font=`300 ${46*u}px ${CG}`;try{x.letterSpacing=8*u+'px'}catch{}x.fillText('MAMA',m,y0+36*u);x.fillText('HUHU',m,y0+80*u);try{x.letterSpacing='0px'}catch{}
+const pie=hist?H*.86:H-m;const f=ev.fecha&&new Date(ev.fecha+'T12:00:00');const dn=f?String(f.getDate()):'';let ty=pie;
+x.font=`500 ${27*u}px ${GS}`;x.fillStyle='#d9cfc0';x.fillText('Entrada libre. Solo se reserva mesa para cenar.',m,ty);ty-=58*u;
+if(f){x.font=`300 ${(hor?150:210)*u}px ${CG}`;x.fillStyle='#F3EBDD';const w=x.measureText(dn).width;x.fillText(dn,m-6*u,ty);x.font=`500 ${38*u}px ${GS}`;const s=D[f.getDay()];x.fillText(s[0].toUpperCase()+s.slice(1),m+w+26*u,ty-54*u);x.fillStyle=claro;x.fillText(ME[f.getMonth()]+(ev.hora?' · '+ev.hora:''),m+w+26*u,ty);ty-=(hor?160:225)*u}
+let s=(hor?120:156)*u,L;const parte=()=>{x.font=`300 ${s}px ${CG}`;const o=[];let l='';for(const p of (ev.titulo||'').split(/\s+/)){const q=l?l+' '+p:p;if(x.measureText(q).width>W-2*m&&l){o.push(l);l=p}else l=q}if(l)o.push(l);return o};do{L=parte();s*=.94}while((L.length>(hor?2:3)||L.some(l=>x.measureText(l).width>W-2*m))&&s>40*u);
+x.fillStyle='#FFF8EA';for(let i=L.length;i--;){x.fillText(L[i],m,ty);ty-=s*.98}x.font=`italic 300 ${54*u}px ${CG}`;x.fillStyle=claro;x.fillText((T[ev.tipo]||T.otro)[0],m,ty-4*u);return c}
+window.CARTEL={dibuja,T}})();

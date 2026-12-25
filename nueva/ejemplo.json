@@ -1,0 +1,1 @@
+{"eventos":[{"id":"ej1","tipo":"concierto","titulo":"Nombre del grupo","en_dias":9,"hora":"20:00","color":"#d0663a","texto":"Aquí irá el texto que escribas del concierto."},{"id":"ej2","tipo":"monologo","titulo":"Nombre del cómico","en_dias":23,"hora":"20:00","color":"#b8303a","texto":"Aquí irá el texto que escribas del monólogo."}]}
