@@ -4,7 +4,7 @@ function horario(){const w=sem(),{f,m}=MH.madrid(),d=dia(f),h=w[DS[d]],a=w[DS[(d
  if(tr(a)&&mi(a.cierra)<mi(a.abre)&&m<mi(a.cierra)){si=true;txt=t('Abierto ahora, hasta las ','Open now, until ')+a.cierra}
  else if(tr(h)&&m>=mi(h.abre)&&(m<mi(h.cierra)||mi(h.cierra)<=mi(h.abre))){si=true;txt=t('Abierto ahora, hasta las ','Open now, until ')+h.cierra}
  else if(tr(h)&&m<mi(h.abre))txt=t('Cerrado. Hoy abrimos a las ','Closed. Opening today at ')+h.abre;
- else for(let i=1;i<8;i++){const k=(d+i)%7,x=w[DS[k]];if(tr(x)){txt=i===1?t('Cerrado. Mañana abrimos a las ','Closed. Opening tomorrow at ')+x.abre:t(`Cerrado. Abrimos el ${ES[k]} a las `,`Closed. Opening ${EN[k]} at `)+x.abre;break}}
+ else for(let i=1;i<8;i++){const k=(d+i)%7,x=w[DS[k]];if(tr(x)){txt=i===1?t('Cerrado. Mañana abrimos a las ','Closed. Opening tomorrow at ')+x.abre:t('Cerrado. Abrimos el ','Closed. Opening ')+t(ES[k],EN[k])+t(' a las ',' at ')+x.abre;break}}
  const e=$('#estado');e.className='estado'+(si?' si':'');e.innerHTML='<i></i>'+esc(txt);
  $('#horario tbody').innerHTML=[1,2,3,4,5,6,0].map(k=>{const x=w[DS[k]],n=t(ES[k],EN[k]);return`<tr class="${k===d?'hoy':''}"><td>${n[0].toUpperCase()+n.slice(1)}</td><td>${tr(x)?x.abre+' – '+x.cierra:t('Cerrado','Closed')}</td></tr>`}).join('')}
 // Agenda
